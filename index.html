@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAHEED TRADER • TRADE • INVEST • EARN</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #0e1a2e;
+      --card-2: #13223b;
+      --border: rgba(56, 189, 248, 0.18);
+      --cyan: #00d2ff;
+      --emerald: #10b981;
+      --gold: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top, #10203c 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    .brand-header {
+      text-align: center;
+      padding: 12px 0 18px;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--cyan);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: rgba(14, 26, 46, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+    .balance-amount {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--emerald);
+      margin: 6px 0;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .quick-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-btn:active { transform: scale(0.98); }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .plan-card {
+      background: linear-gradient(160deg, #17153b 0%, #0d172a 100%);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .plan-badge {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .plan-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: rgba(10, 16, 30, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 16px; font-weight: 700; margin-top: 4px; color: var(--cyan); }
+    .stat-val.green { color: var(--emerald); }
+    .stat-val.gold { color: var(--gold); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #00b4db, #0083b0);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-buy {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 6px; }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .payment-box {
+      background: var(--bg);
+      border: 1px dashed var(--cyan);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+
+    .number-highlight {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .history-item {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 10px 0;
+      font-size: 13px;
+    }
+
+    .history-item:last-child { border-bottom: none; }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(9, 16, 30, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--cyan);
+      background: rgba(0, 210, 255, 0.12);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid var(--emerald);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <div class="brand-header">
+      <div class="brand-title">WAHEED TRADER</div>
+      <div class="brand-sub">TRADE • INVEST • EARN</div>
+    </div>
+
+    <!-- HOME TAB -->
+    <section id="tab-home" class="tab-section active">
+      <div class="card">
+        <div class="muted">Welcome to WAHEED TRADER</div>
+        <div style="font-size: 19px; font-weight: 700; margin-top: 2px;" id="homeUserDisplay">Welcome, Ali3343</div>
+        <div class="muted" style="margin-top: 12px;">Available Balance</div>
+        <div class="balance-amount" id="walletBalanceDisplay">Rs 0.00</div>
+        <div class="muted">Active Plans: <strong id="activePlansCount" style="color: var(--cyan);">0</strong></div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick-btn" onclick="switchTab('deposit')">
+          <span style="font-size: 22px; color: var(--cyan);">+</span>
+          <span>Deposit</span>
+        </button>
+        <button class="quick-btn" onclick="switchTab('withdraw')">
+          <span style="font-size: 22px; color: var(--emerald);">↑</span>
+          <span>Withdraw</span>
+        </button>
+        <button class="quick-btn" onclick="switchTab('plans')">
+          <span style="font-size: 22px; color: var(--gold);">▣</span>
+          <span>Plans</span>
+        </button>
+        <button class="quick-btn" onclick="switchTab('history')">
+          <span style="font-size: 22px; color: var(--cyan);">⇅</span>
+          <span>Transactions</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Your Active Plans</div>
+        <div id="homeActivePlansList" class="muted">Abhi koi plan active nahi hai. Plans tab se plan select karein.</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Account</div>
+        <label for="userNameInput">User / Account Name</label>
+        <input id="userNameInput" type="text" placeholder="Apna naam ya ID likhein" />
+        <button class="btn-secondary" onclick="saveUserName()">Save Account Name</button>
+      </div>
+    </section>
+
+    <!-- PLANS TAB -->
+    <section id="tab-plans" class="tab-section">
+      <div class="card">
+        <div class="section-title">Available Plans</div>
+        <div class="muted">Apna plan chunein aur BUY THIS PLAN dabayein — payment detail aur screenshot option khul jayega.</div>
+      </div>
+      <div id="plansContainer"></div>
+    </section>
+
+    <!-- DEPOSIT TAB -->
+    <section id="tab-deposit" class="tab-section">
+      <div class="card">
+        <div class="section-title">Easypaisa Deposit</div>
+        <div class="muted">Neeche diye gaye Easypaisa number par payment bhejein aur payment ka screenshot neeche attach karein.</div>
+
+        <div class="payment-box">
+          <div class="muted">Method: <strong>Easypaisa</strong></div>
+          <div class="number-highlight">03178560490</div>
+          <button class="btn-secondary" onclick="copyNumber()">Copy Number (03178560490)</button>
+        </div>
+
+        <label for="depositPlanSelect">Selected Plan</label>
+        <select id="depositPlanSelect" onchange="syncPlanAmount()"></select>
+
+        <label for="depositAmount">Amount (Rs)</label>
+        <input id="depositAmount" type="number" min="1" placeholder="Amount likhein" />
+
+        <label for="senderAccount">Apna Easypaisa / Sender Name ya Number</label>
+        <input id="senderAccount" type="text" placeholder="e.g. 03001234567 / Ali" />
+
+        <label for="screenshotInput">Payment Screenshot Attach Karein</label>
+        <input id="screenshotInput" type="file" accept="image/*" onchange="previewScreenshot(event)" />
+        <img id="screenshotPreview" class="preview-img" alt="Payment Screenshot Preview" />
+
+        <button class="btn-whatsapp" onclick="submitDepositViaWhatsApp()">
+          Submit & Send Screenshot on WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- WITHDRAW TAB -->
+    <section id="tab-withdraw" class="tab-section">
+      <div class="card">
+        <div class="section-title">Withdraw Profit / Balance</div>
+        <div class="muted">Available Wallet Balance: <strong id="withdrawAvailableText" style="color: var(--emerald);">Rs 0.00</strong></div>
+
+        <label for="withdrawAmount">Withdraw Amount (Rs)</label>
+        <input id="withdrawAmount" type="number" min="1" placeholder="Kitni rakam nikalni hai?" />
+
+        <label for="withdrawMethod">Payment Method</label>
+        <select id="withdrawMethod">
+          <option value
+          
